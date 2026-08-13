@@ -1,11 +1,19 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const isCI = Boolean(
+  (globalThis as { process?: { env?: { CI?: string } } }).process?.env?.CI,
+);
+
 export default defineConfig({
   testDir: './tests',
+  timeout: 30_000,
+  expect: {
+    timeout: 5_000,
+  },
   fullyParallel: false,
-  forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  forbidOnly: isCI,
+  retries: isCI ? 2 : 0,
+  workers: isCI ? 1 : undefined,
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
@@ -19,7 +27,7 @@ export default defineConfig({
   },
   projects: [
     {
-      name: 'chromium',
+      name: 'desktop-chrome',
       use: { ...devices['Desktop Chrome'] },
     },
   ],

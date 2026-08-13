@@ -2,15 +2,17 @@
   "name": "saucedemo-playwright-automation",
   "version": "1.0.0",
   "private": true,
-  "description": "Playwright automation portfolio project for SauceDemo",
+  "description": "Risk-based Playwright test automation portfolio for SauceDemo.",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
     "test:ui": "playwright test --ui",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@playwright/test": "latest",
-    "typescript": "latest"
+    "@playwright/test": "1.62.1",
+    "typescript": "7.0.2"
   }
 }
